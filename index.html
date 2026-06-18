@@ -3,143 +3,1132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Razon Writer</title>
+  <meta
+    name="description"
+    content="Razon Writer is a local-first Windows desktop writing workspace for novelists, storytellers, poets, and researchers."
+  />
+  <meta name="theme-color" content="#120f0c" />
+  <title>Razon Writer — Local-first writing workspace</title>
+
   <style>
+    :root {
+      --bg: #100e0c;
+      --bg-soft: #17130f;
+      --panel: rgba(255, 255, 255, 0.075);
+      --panel-strong: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #fff8ef;
+      --muted: #d7c8b7;
+      --muted-2: #a99682;
+      --gold: #e4ad67;
+      --gold-2: #ffd597;
+      --brown: #392313;
+      --green: #a9d47d;
+      --red: #ffb2a5;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --radius-lg: 34px;
+      --radius-md: 24px;
+      --radius-sm: 16px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #111111;
-      color: #f5f5f5;
+      min-height: 100vh;
+      font-family:
+        Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(228, 173, 103, 0.22), transparent 36rem),
+        radial-gradient(circle at 80% 10%, rgba(149, 101, 52, 0.20), transparent 28rem),
+        linear-gradient(180deg, #100e0c 0%, #15100c 42%, #0d0c0b 100%);
       line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 72%);
+    }
+
+    a {
+      color: inherit;
     }
 
     .page {
-      max-width: 980px;
+      position: relative;
+      width: min(var(--max), calc(100% - 32px));
       margin: 0 auto;
-      padding: 48px 20px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      color: #160f08;
+      background:
+        linear-gradient(135deg, var(--gold-2), var(--gold)),
+        radial-gradient(circle at 30% 20%, #fff, transparent);
+      box-shadow: 0 12px 34px rgba(228, 173, 103, 0.28);
+      font-weight: 950;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding: 10px 13px;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 999px;
+      font-size: 14px;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .hero {
-      text-align: center;
-      padding: 70px 20px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, #1e1e1e, #2f241c);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(340px, 0.98fr);
+      gap: 28px;
+      align-items: center;
+      padding: clamp(38px, 6vw, 76px) 0 30px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 8px 12px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(228, 173, 103, 0.28);
+      border-radius: 999px;
+      color: var(--gold-2);
+      background: rgba(228, 173, 103, 0.08);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(169, 212, 125, 0.8);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
     }
 
     h1 {
-      font-size: 48px;
-      margin-bottom: 12px;
+      max-width: 760px;
+      margin-bottom: 18px;
+      font-size: clamp(46px, 8vw, 92px);
+      line-height: 0.92;
+      letter-spacing: -0.075em;
+    }
+
+    .highlight {
+      color: var(--gold-2);
     }
 
     .subtitle {
-      font-size: 20px;
-      color: #d6d6d6;
-      max-width: 720px;
-      margin: 0 auto 28px;
+      max-width: 680px;
+      margin-bottom: 26px;
+      color: var(--muted);
+      font-size: clamp(17px, 2.2vw, 22px);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 28px 0 22px;
     }
 
     .button {
-      display: inline-block;
-      padding: 14px 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 14px 20px;
+      border: 1px solid transparent;
       border-radius: 999px;
-      background: #d8a15d;
-      color: #111111;
+      color: #130d07;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      box-shadow: 0 16px 38px rgba(228, 173, 103, 0.24);
       text-decoration: none;
-      font-weight: bold;
-      margin: 8px;
+      font-weight: 900;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 46px rgba(228, 173, 103, 0.32);
     }
 
     .button.secondary {
-      background: transparent;
-      color: #f5f5f5;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--border);
+      box-shadow: none;
+    }
+
+    .button.secondary:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.105);
+    }
+
+    .micro-note {
+      max-width: 650px;
+      color: var(--muted-2);
+      font-size: 14px;
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 440px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.04)),
+        radial-gradient(circle at 50% 0%, rgba(228, 173, 103, 0.26), transparent 24rem);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -90px -80px auto auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(228, 173, 103, 0.18);
+      filter: blur(8px);
+    }
+
+    .window {
+      position: relative;
+      height: 100%;
+      min-height: 402px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      background: rgba(16, 12, 9, 0.74);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+    }
+
+    .window-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .window-title {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .mock-app {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      min-height: 350px;
+    }
+
+    .mock-sidebar {
+      padding: 16px 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .mock-pill,
+    .mock-line,
+    .mock-block {
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .mock-pill {
+      height: 28px;
+      margin-bottom: 12px;
+    }
+
+    .mock-pill.gold {
+      background: rgba(228, 173, 103, 0.58);
+    }
+
+    .mock-editor {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 18px;
+      gap: 16px;
+    }
+
+    .mock-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mock-chip {
+      width: 76px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(228, 173, 103, 0.13);
+      border: 1px solid rgba(228, 173, 103, 0.18);
+    }
+
+    .paper {
+      padding: 26px;
+      border: 1px solid rgba(228, 173, 103, 0.15);
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(255, 248, 239, 0.98), rgba(245, 232, 214, 0.95));
+      color: #2c2118;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .paper h3 {
+      margin-bottom: 14px;
+      font-size: 28px;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .paper .mock-line {
+      height: 10px;
+      margin: 12px 0;
+      background: rgba(44, 33, 24, 0.18);
+    }
+
+    .paper .mock-line.short {
+      width: 72%;
+    }
+
+    .paper .mock-line.tiny {
+      width: 48%;
+    }
+
+    .mock-status {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .status-card {
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .status-card strong {
+      display: block;
+      color: var(--gold-2);
+      font-size: 17px;
+    }
+
+    .status-card span {
+      color: var(--muted-2);
+      font-size: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 28px 0 0;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--gold-2);
+      font-size: 20px;
+    }
+
+    .stat span {
+      color: var(--muted-2);
+      font-size: 13px;
+    }
+
+    section {
+      scroll-margin-top: 24px;
     }
 
     .section {
-      margin-top: 40px;
-      padding: 28px;
-      background: #1a1a1a;
-      border-radius: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      margin-top: 22px;
+      padding: clamp(24px, 4.8vw, 46px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.04));
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.20);
     }
 
-    .features {
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      margin-bottom: 8px;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+    }
+
+    .section-lede {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-width: max-content;
+      padding: 8px 12px;
+      border: 1px solid rgba(228, 173, 103, 0.22);
+      border-radius: 999px;
+      color: var(--gold-2);
+      background: rgba(228, 173, 103, 0.08);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .feature-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .feature-card {
+      min-height: 190px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at top right, rgba(228, 173, 103, 0.11), transparent 13rem),
+        rgba(255, 255, 255, 0.055);
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(228, 173, 103, 0.34);
+      background:
+        radial-gradient(circle at top right, rgba(228, 173, 103, 0.16), transparent 13rem),
+        rgba(255, 255, 255, 0.075);
+    }
+
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 16px;
+      border-radius: 15px;
+      color: #160f08;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      font-size: 20px;
+      box-shadow: 0 12px 24px rgba(228, 173, 103, 0.20);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .feature-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .privacy-card,
+    .release-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .privacy-list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 22px 0 0;
+      list-style: none;
+    }
+
+    .privacy-list li {
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .privacy-list li::before {
+      content: "✓";
+      display: grid;
+      place-items: center;
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      color: #111;
+      background: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .release-card {
+      background:
+        linear-gradient(135deg, rgba(228, 173, 103, 0.15), rgba(255, 255, 255, 0.05));
+    }
+
+    .download-box {
+      display: grid;
+      gap: 12px;
       margin-top: 18px;
     }
 
-    .feature {
+    .download-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.17);
+    }
+
+    .download-row span {
+      color: var(--muted-2);
+      font-size: 13px;
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .roadmap-step {
       padding: 18px;
-      background: #242424;
-      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
     }
 
-    .note {
-      color: #cfcfcf;
-      font-size: 15px;
+    .roadmap-step strong {
+      display: block;
+      color: var(--gold-2);
+      margin-bottom: 6px;
     }
 
-    footer {
-      margin-top: 40px;
-      text-align: center;
-      color: #aaa;
+    .roadmap-step span {
+      color: var(--muted);
       font-size: 14px;
+    }
+
+    .warning {
+      display: flex;
+      gap: 14px;
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid rgba(255, 178, 165, 0.30);
+      border-radius: 18px;
+      color: #ffe0db;
+      background: rgba(255, 178, 165, 0.07);
+    }
+
+    .warning strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .warning p {
+      margin: 0;
+      color: #f3c8c1;
+      font-size: 14px;
+    }
+
+    .cta {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      margin: 22px 0 0;
+      padding: clamp(24px, 4vw, 40px);
+      border: 1px solid rgba(228, 173, 103, 0.24);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(228, 173, 103, 0.22), transparent 22rem),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.045));
+    }
+
+    .cta h2 {
+      margin-bottom: 6px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.04;
+      letter-spacing: -0.055em;
+    }
+
+    .cta p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 34px 0 44px;
+      color: var(--muted-2);
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .split,
+      .cta {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: unset;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .roadmap {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta .hero-actions {
+        margin-top: 4px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100% - 22px, var(--max));
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      .nav-links a {
+        padding: 9px 10px;
+        font-size: 13px;
+      }
+
+      .hero {
+        padding-top: 24px;
+      }
+
+      .hero-actions,
+      .cta .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .mock-app {
+        grid-template-columns: 1fr;
+      }
+
+      .mock-sidebar {
+        display: none;
+      }
+
+      .mock-status {
+        grid-template-columns: 1fr;
+      }
+
+      .paper {
+        padding: 20px;
+      }
+
+      .stats,
+      .feature-grid,
+      .roadmap {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .download-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
+
 <body>
-  <main class="page">
-    <section class="hero">
-      <h1>Razon Writer</h1>
-      <p class="subtitle">
-        A local-first Windows writing workspace for novelists, storytellers, poets, and researchers.
-      </p>
-
-      <a class="button" href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases/tag/v0.2.0">
-        Download for Windows
+  <div class="page">
+    <header class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Razon Writer home">
+        <span class="brand-mark">RW</span>
+        <span>Razon Writer</span>
       </a>
 
-      <a class="button secondary" href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases">
-        View Releases
-      </a>
-    </section>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#download">Download</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+    </header>
 
-    <section class="section">
-      <h2>Write, organize, and build your stories locally</h2>
-      <p>
-        Razon Writer helps writers manage scenes, chapters, characters, story notes, worldbuilding ideas, research, and drafts in one clean desktop workspace.
-      </p>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">v0.2.4 desktop build • local-first</div>
 
-      <div class="features">
-        <div class="feature">Scene writing editor</div>
-        <div class="feature">Focus Mode</div>
-        <div class="feature">Character profiles</div>
-        <div class="feature">Story Grid Control</div>
-        <div class="feature">Project dashboard</div>
-        <div class="feature">Local draft saving</div>
+          <h1 id="hero-title">
+            A writing workspace for <span class="highlight">novel builders.</span>
+          </h1>
+
+          <p class="subtitle">
+            Razon Writer is a Windows desktop app for organizing novels, scenes, chapters,
+            characters, story notes, research, and compiled manuscripts without sending your
+            private drafts to the cloud.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="button"
+              href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases/latest"
+            >
+              Download latest Windows build →
+            </a>
+            <a
+              class="button secondary"
+              href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases"
+            >
+              View all releases
+            </a>
+          </div>
+
+          <p class="micro-note">
+            Current release target: Windows desktop through GitHub Releases. Mobile and tablet
+            layouts are planned separately so the desktop writing app stays stable.
+          </p>
+        </div>
+
+        <aside class="hero-card" aria-label="Razon Writer app preview illustration">
+          <div class="window">
+            <div class="window-top">
+              <div class="dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="window-title">Local writing workstation</div>
+            </div>
+
+            <div class="mock-app">
+              <div class="mock-sidebar" aria-hidden="true">
+                <div class="mock-pill gold"></div>
+                <div class="mock-pill"></div>
+                <div class="mock-pill"></div>
+                <div class="mock-pill"></div>
+                <div class="mock-pill"></div>
+              </div>
+
+              <div class="mock-editor">
+                <div class="mock-toolbar" aria-hidden="true">
+                  <div class="mock-chip"></div>
+                  <div class="mock-chip"></div>
+                  <div class="mock-chip"></div>
+                </div>
+
+                <div class="paper">
+                  <h3>Chapter 12: The Hidden Continent</h3>
+                  <div class="mock-line"></div>
+                  <div class="mock-line"></div>
+                  <div class="mock-line short"></div>
+                  <div class="mock-line"></div>
+                  <div class="mock-line tiny"></div>
+                </div>
+
+                <div class="mock-status">
+                  <div class="status-card">
+                    <strong>2,450</strong>
+                    <span>today's words</span>
+                  </div>
+                  <div class="status-card">
+                    <strong>EPUB</strong>
+                    <span>compiler ready</span>
+                  </div>
+                  <div class="status-card">
+                    <strong>Local</strong>
+                    <span>draft storage</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <div class="stats" aria-label="Project highlights">
+        <div class="stat">
+          <strong>Windows</strong>
+          <span>Tauri desktop app</span>
+        </div>
+        <div class="stat">
+          <strong>Local-first</strong>
+          <span>drafts stay on device</span>
+        </div>
+        <div class="stat">
+          <strong>EPUB</strong>
+          <span>book compiler support</span>
+        </div>
+        <div class="stat">
+          <strong>v0.2.4</strong>
+          <span>visual cohesion update</span>
+        </div>
       </div>
-    </section>
 
-    <section class="section">
-      <h2>Local-first privacy</h2>
-      <p>
-        Your projects, books, chapters, scenes, notes, characters, and manuscripts are saved locally on your device. Patreon is optional for supporter/account status only.
-      </p>
-    </section>
+      <section class="section" id="features" aria-labelledby="features-title">
+        <div class="section-header">
+          <div>
+            <span class="tag">Built for long stories</span>
+            <h2 id="features-title">Everything a novelist needs in one workspace.</h2>
+            <p class="section-lede">
+              Plan the world, write the scenes, track the manuscript, polish the structure,
+              and export your book without jumping between a dozen tools.
+            </p>
+          </div>
+        </div>
 
-    <section class="section">
-      <h2>Windows note</h2>
-      <p class="note">
-        Razon Writer is still new and currently unsigned, so Windows or antivirus software may show a warning. Download only from the official GitHub Releases page.
-      </p>
-    </section>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">✍</div>
+            <h3>Scene writing editor</h3>
+            <p>
+              A focused editor for chapters and scenes, with writing themes, scroll memory,
+              find and replace, and a cleaner author-first layout.
+            </p>
+          </article>
 
-    <footer>
-      Copyright © 2026 Razon Writer. All rights reserved.
+          <article class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Book Compiler</h3>
+            <p>
+              Compile selected chapters and scenes with metadata, front matter, back matter,
+              cover images, scene breaks, and export-ready formats.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🧾</div>
+            <h3>EPUB, HTML, MD, TXT</h3>
+            <p>
+              Export manuscripts for reading, editing, sharing, or publishing workflows.
+              EPUB support includes cover and inserted image handling.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🧑</div>
+            <h3>Character profiles</h3>
+            <p>
+              Keep cast details, profiles, banners, avatars, relationships, and story roles
+              organized beside your manuscript.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🗺</div>
+            <h3>Story notes & worldbuilding</h3>
+            <p>
+              Store research, lore, locations, factions, timelines, systems, and background
+              ideas locally with your project.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Goals & project dashboard</h3>
+            <p>
+              Track word counts, writing goals, streaks, progress, active profiles, and
+              manuscript health from one command-center view.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section split" id="privacy" aria-labelledby="privacy-title">
+        <div class="privacy-card">
+          <span class="tag">Privacy first</span>
+          <h2 id="privacy-title">Your writing stays yours.</h2>
+          <p class="section-lede">
+            Razon Writer is designed as a local-first writing app. Your drafts, projects,
+            characters, notes, images, backups, and manuscripts are stored on your device.
+          </p>
+
+          <ul class="privacy-list">
+            <li>No required cloud sync for your writing projects.</li>
+            <li>No upload of private manuscripts for normal writing use.</li>
+            <li>Optional Patreon connection is for supporter/account status only.</li>
+            <li>Storage health tools help you watch large images and recovery snapshots.</li>
+          </ul>
+        </div>
+
+        <div class="release-card" id="download">
+          <span class="tag">Download</span>
+          <h2>Get the latest Windows build.</h2>
+          <p class="section-lede">
+            Download Razon Writer only from the official GitHub Releases page.
+            The app is still young, so expect fast updates and polish passes.
+          </p>
+
+          <div class="download-box">
+            <div class="download-row">
+              <div>
+                <strong>Latest Windows installer</strong><br />
+                <span>Recommended for most users</span>
+              </div>
+              <a
+                class="button"
+                href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases/latest"
+              >
+                Download
+              </a>
+            </div>
+
+            <div class="download-row">
+              <div>
+                <strong>Release archive</strong><br />
+                <span>Older versions and notes</span>
+              </div>
+              <a
+                class="button secondary"
+                href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases"
+              >
+                Releases
+              </a>
+            </div>
+          </div>
+
+          <div class="warning">
+            <div aria-hidden="true">⚠️</div>
+            <div>
+              <strong>Windows security note</strong>
+              <p>
+                Razon Writer is currently unsigned, so Windows SmartScreen or antivirus
+                software may show a warning. Only install builds from the official releases page.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+        <span class="tag">What comes next</span>
+        <h2 id="roadmap-title">Desktop first, then tablet and mobile carefully.</h2>
+        <p class="section-lede">
+          Razon Writer’s desktop workspace is the foundation. Tablet and mobile versions should
+          use separate layouts so phone screens do not break the full writing workstation.
+        </p>
+
+        <div class="roadmap">
+          <div class="roadmap-step">
+            <strong>v0.2.4</strong>
+            <span>Visual cohesion, writing themes, responsive polish.</span>
+          </div>
+          <div class="roadmap-step">
+            <strong>v0.2.5</strong>
+            <span>Tablet layout preparation and safer adaptive panels.</span>
+          </div>
+          <div class="roadmap-step">
+            <strong>v0.3.0</strong>
+            <span>Mobile/tablet architecture branch and shell prototypes.</span>
+          </div>
+          <div class="roadmap-step">
+            <strong>v0.3.1</strong>
+            <span>Android test build experiment after audit and planning.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <div>
+          <h2 id="cta-title">Start building your next book locally.</h2>
+          <p>
+            Download the desktop build, write offline, organize your world, and export your
+            manuscript when it is ready.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <a
+            class="button"
+            href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases/latest"
+          >
+            Download Razon Writer →
+          </a>
+          <a
+            class="button secondary"
+            href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases"
+          >
+            View releases
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>Copyright © 2026 Razon Writer. All rights reserved.</div>
+      <div>
+        <a href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases">GitHub Releases</a>
+        ·
+        <a href="#privacy">Privacy</a>
+        ·
+        <a href="#top">Back to top</a>
+      </div>
     </footer>
-  </main>
+  </div>
 </body>
 </html>
