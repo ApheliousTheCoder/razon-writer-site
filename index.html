@@ -7,11 +7,11 @@
   <meta name="theme-color" content="#120d08" />
   <meta
     name="description"
-    content="Razon Writer is a local-first Windows desktop writing workspace for novelists, storytellers, poets, and researchers. Organize scenes, characters, notes, research, goals, and compile books to EPUB, HTML, Markdown, or TXT."
+    content="Razon Writer is a local-first Windows desktop writing workspace for novelists, storytellers, poets, and researchers. Organize scenes, characters, notes, research, goals, AI-assisted editing, Project Brain retrieval, and compile books to EPUB, HTML, Markdown, or TXT."
   />
   <meta
     name="keywords"
-    content="Razon Writer, writing app, novelist app, local-first writing, Windows writing app, Tauri app, EPUB export, book compiler, story notes, worldbuilding, character profiles"
+    content="Razon Writer, writing app, novelist app, local-first writing, Windows writing app, Tauri app, EPUB export, book compiler, AI writing assistant, Project Brain, story notes, worldbuilding, character profiles"
   />
   <meta name="author" content="Razon Writer" />
   <meta name="robots" content="index, follow" />
@@ -20,7 +20,7 @@
   <meta property="og:title" content="Razon Writer — Local-first writing workspace" />
   <meta
     property="og:description"
-    content="A warm, focused Windows desktop writing app for novelists, storytellers, poets, and researchers. Write locally, organize complex stories, and compile books for export."
+    content="A warm, focused Windows desktop writing app for novelists, storytellers, poets, and researchers. Write locally, organize complex stories, use optional AI tools, and compile books for export."
   />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Razon Writer" />
@@ -30,10 +30,10 @@
   <meta name="twitter:title" content="Razon Writer — Local-first writing workspace" />
   <meta
     name="twitter:description"
-    content="A local-first Windows desktop writing app for scenes, characters, notes, goals, Book Compiler, EPUB export, and private manuscript work."
+    content="A local-first Windows desktop writing app for scenes, characters, notes, goals, Book Compiler, EPUB export, optional AI Workbench, and private manuscript work."
   />
 
-  <title>Razon Writer — Local-first writing workspace for novelists</title>
+  <title>Razon Writer v0.3.0 — Local-first AI writing workspace for novelists</title>
 
   <style>
     :root {
@@ -1727,6 +1727,7 @@
 
         <nav class="nav-links desktop-nav" aria-label="Primary navigation">
           <a href="#features">Features</a>
+          <a href="#ai-workbench">AI Workbench</a>
           <a href="#compiler">Compiler</a>
           <a href="#privacy">Privacy</a>
           <a href="#workflow">Workflow</a>
@@ -1738,6 +1739,7 @@
           <summary aria-label="Open navigation menu">Menu</summary>
           <nav class="nav-links" aria-label="Mobile navigation">
             <a href="#features">Features</a>
+            <a href="#ai-workbench">AI Workbench</a>
             <a href="#compiler">Compiler</a>
             <a href="#privacy">Privacy</a>
             <a href="#workflow">Workflow</a>
@@ -1755,7 +1757,7 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>v0.2.4 desktop build • Windows • Tauri • GitHub Releases</span>
+            <span>v0.3.0 AI Workbench build • Windows • Tauri • GitHub Releases</span>
           </div>
 
           <h1 id="hero-title">
@@ -1763,13 +1765,13 @@
           </h1>
 
           <p class="subtitle">
-            Razon Writer is a local-first Windows desktop app for novelists, storytellers, poets, and researchers. Plan your world, write scenes, organize characters, track progress, and compile your book while keeping your private drafts on your own device.
+            Razon Writer is a local-first Windows desktop app for novelists, storytellers, poets, and researchers. Plan your world, write scenes, organize characters, use optional AI-assisted editing, track progress, and compile your book while keeping your private drafts on your own device.
           </p>
 
           <div class="hero-actions">
             <a
               class="button"
-              href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases/tag/v0.2.4"
+              href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases/tag/v0.3.0"
               aria-label="Download the latest Razon Writer Windows build from GitHub Releases"
             >
               Download latest Windows build
@@ -1785,12 +1787,13 @@
           </div>
 
           <p class="micro-note">
-            Current focus: a stable desktop writing app. Tablet and mobile plans are on the roadmap, but the Windows workspace remains the foundation.
+            Current focus: a stable desktop writing app with a safer AI foundation. Tablet and mobile plans are still on the roadmap, but the Windows workspace remains the foundation.
           </p>
 
           <div class="trust-row" aria-label="Razon Writer highlights">
             <span class="trust-pill"><span>●</span> Local draft saving</span>
-            <span class="trust-pill"><span>●</span> Book Compiler</span>
+            <span class="trust-pill"><span>●</span> Optional AI Workbench</span>
+            <span class="trust-pill"><span>●</span> Project Brain retrieval</span>
             <span class="trust-pill"><span>●</span> EPUB / HTML / MD / TXT export</span>
           </div>
         </div>
@@ -1840,8 +1843,8 @@
                     </div>
 
                     <div class="floating-panel">
-                      <strong>Book health warnings</strong>
-                      <p>Review missing metadata, empty scenes, cover status, and export notes before compiling.</p>
+                      <strong>AI review before apply</strong>
+                      <p>Use optional AI suggestions for selected text, inspect context first, then choose what to insert or replace.</p>
                     </div>
                   </div>
 
@@ -1876,8 +1879,8 @@
           <span>Projects stay on your device</span>
         </div>
         <div class="metric">
-          <strong>v0.2.4</strong>
-          <span>Current desktop build theme</span>
+          <strong>v0.3.0</strong>
+          <span>AI Workbench foundation</span>
         </div>
         <div class="metric">
           <strong>GitHub</strong>
@@ -1891,7 +1894,7 @@
             <span class="tag">Feature highlights</span>
             <h2 id="features-title">A serious workspace for long stories.</h2>
             <p class="section-lede">
-              Razon Writer brings your manuscript, notes, characters, research, and exports into one warm desktop environment made for deep writing sessions.
+              Razon Writer brings your manuscript, notes, characters, research, optional AI tools, and exports into one warm desktop environment made for deep writing sessions.
             </p>
           </div>
         </div>
@@ -1913,6 +1916,18 @@
             <div class="feature-icon" aria-hidden="true">☼</div>
             <h3>Writing themes</h3>
             <p>Shape the workspace around your writing mood with visual themes designed for long drafting sessions.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">✦</div>
+            <h3>AI Workbench</h3>
+            <p>Use optional AI assistance for selected text, scene work, story notes, and character notes while keeping review-before-apply control.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⌬</div>
+            <h3>Project Brain</h3>
+            <p>Search local story memory cards from scenes, notes, characters, summaries, plot points, and links to provide better approved context.</p>
           </article>
 
           <article class="feature-card">
@@ -2017,32 +2032,32 @@
         </div>
       </section>
 
-      <section class="section" id="smart-workspace" aria-labelledby="smart-title">
-        <span class="tag">Smart writing workspace</span>
-        <h2 id="smart-title">Designed to help writers organize complex stories.</h2>
+      <section class="section" id="ai-workbench" aria-labelledby="ai-title">
+        <span class="tag">AI Workbench</span>
+        <h2 id="ai-title">Optional AI tools built around writer control.</h2>
         <p class="section-lede">
-          Razon Writer does not need a fake chatbot to feel intelligent. Its workspace is designed around practical story structure, manuscript awareness, and export checks that help you understand what needs attention.
+          Razon Writer v0.3.0 adds the AI Workbench foundation: selected-text Ask AI, review-before-apply editing, usage guardrails, and Project Brain retrieval that helps the assistant use approved local story context without secretly sending the full project.
         </p>
 
         <div class="smart-grid">
           <div class="smart-card">
-            <strong>Manuscript health checks</strong>
-            <span>Review warnings before export so missing content is easier to catch.</span>
+            <strong>Ask AI for selected text</strong>
+            <span>Select a passage, ask for a rewrite, expansion, grammar fix, simplification, or continuation, then review the result before applying it.</span>
           </div>
 
           <div class="smart-card">
-            <strong>Compile warnings</strong>
-            <span>Check book metadata, empty scenes, cover details, and structure before building files.</span>
+            <strong>Project Brain retrieval</strong>
+            <span>Local memory cards help surface relevant scenes, notes, characters, plot points, summaries, and story links when deeper context is needed.</span>
           </div>
 
           <div class="smart-card">
-            <strong>Progress insights</strong>
-            <span>Use writing goals and progress tracking to keep your drafting momentum visible.</span>
+            <strong>Context evidence</strong>
+            <span>Preview what the AI will use, including selected text, direct context, Project Brain matches, token estimates, and locked versus optional context.</span>
           </div>
 
           <div class="smart-card">
-            <strong>Story organization</strong>
-            <span>Keep notes, characters, research, and worldbuilding close to the scenes they support.</span>
+            <strong>Budget guardrails</strong>
+            <span>Use local token estimates, usage previews, monthly warnings, and optional hard stops to keep API usage easier to understand.</span>
           </div>
         </div>
       </section>
@@ -2055,7 +2070,7 @@
               <div>
                 <h2 id="privacy-title">Local-first privacy.</h2>
                 <p>
-                  Razon Writer saves projects, books, chapters, scenes, notes, characters, manuscripts, cover images, inserted images, and backups locally on the user’s device. No cloud sync is required.
+                  Razon Writer saves projects, books, chapters, scenes, notes, characters, manuscripts, cover images, inserted images, backups, and derived Project Brain data locally on the user’s device. No cloud sync is required.
                 </p>
               </div>
             </div>
@@ -2064,6 +2079,8 @@
               <li>Your drafts are not uploaded for normal writing use.</li>
               <li>Your manuscripts, notes, images, and backups remain on your device.</li>
               <li>Patreon/supporter login is optional and only for supporter/account status.</li>
+              <li>AI features only send the prompt and approved context shown in the preview.</li>
+              <li>API keys remain session-only by default, and AI prompts/outputs are not saved into local storage.</li>
               <li>Storage health tools help you review large local project data.</li>
             </ul>
           </div>
@@ -2150,7 +2167,7 @@
             <span class="tag">Official download</span>
             <h2 id="download-title">Download from GitHub Releases.</h2>
             <p>
-              The current build is distributed as a Windows desktop app through the official Razon Writer GitHub Releases page. For safety, use only the official release links below.
+              The current v0.3.0 build is distributed as a Windows desktop app through the official Razon Writer GitHub Releases page. For safety, use only the official release links below.
             </p>
 
             <div class="actions">
@@ -2200,30 +2217,30 @@
 
       <section class="section" id="roadmap" aria-labelledby="roadmap-title">
         <span class="tag">Future roadmap</span>
-        <h2 id="roadmap-title">Desktop first, then tablet and mobile carefully.</h2>
+        <h2 id="roadmap-title">AI polish first, then deeper story intelligence.</h2>
         <p class="section-lede">
-          Razon Writer’s Windows desktop workspace is the foundation. Tablet and mobile plans should use dedicated responsive layouts so smaller screens feel intentional, not cramped.
+          Razon Writer’s Windows desktop workspace remains the foundation. Next updates should polish the AI Workbench, improve retrieval, and carefully expand tablet/mobile planning without breaking the stable desktop flow.
         </p>
 
         <div class="roadmap-grid">
           <article class="roadmap-card">
-            <strong>Desktop polish</strong>
-            <span>Continue improving visual cohesion, writing themes, dashboard fit, storage health, and compiler experience.</span>
+            <strong>AI evidence polish</strong>
+            <span>Keep improving context previews, task routing, Project Brain labels, and model recommendations.</span>
           </article>
 
           <article class="roadmap-card">
-            <strong>Tablet planning</strong>
-            <span>Prepare adaptive panels, touch-friendly spacing, and layouts that work cleanly on wider tablet screens.</span>
+            <strong>Optional semantic retrieval</strong>
+            <span>Explore hosted or local embeddings later, only as an optional mode after lexical Project Brain is stable.</span>
           </article>
 
           <article class="roadmap-card">
-            <strong>Mobile shell research</strong>
-            <span>Explore a phone-first structure for reading, notes, quick edits, and project navigation without breaking desktop UX.</span>
+            <strong>Scene reports</strong>
+            <span>Add scene-first health and continuity reports after retrieval is strong enough to ground them.</span>
           </article>
 
           <article class="roadmap-card">
-            <strong>Careful platform testing</strong>
-            <span>Test future builds separately so the desktop app remains stable while mobile/tablet ideas mature.</span>
+            <strong>Tablet and mobile planning</strong>
+            <span>Prepare adaptive panels, touch-friendly spacing, and smaller-screen workflows without breaking desktop UX.</span>
           </article>
         </div>
       </section>
@@ -2232,7 +2249,7 @@
         <div>
           <h2 id="cta-title">Build your next book in a private local workspace.</h2>
           <p>
-            Download Razon Writer, organize your story world, write your scenes, track your progress, and compile the manuscript when it is ready.
+            Download Razon Writer, organize your story world, write your scenes, use optional AI help when useful, track your progress, and compile the manuscript when it is ready.
           </p>
         </div>
 
@@ -2254,12 +2271,13 @@
       <div class="footer-inner">
         <div>
           <strong>Razon Writer</strong><br />
-          <span>Local-first Windows writing workspace for novelists, storytellers, poets, and researchers.</span>
+          <span>Local-first Windows writing workspace with optional AI tools for novelists, storytellers, poets, and researchers.</span>
         </div>
 
         <div class="footer-links" aria-label="Footer links">
           <a href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases/latest">Latest release</a>
           <a href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases">All releases</a>
+          <a href="#ai-workbench">AI Workbench</a>
           <a href="#privacy">Privacy</a>
           <a href="#top">Back to top</a>
         </div>
