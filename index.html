@@ -7,11 +7,11 @@
   <meta name="theme-color" content="#120d08" />
   <meta
     name="description"
-    content="Razon Writer is a local-first Windows desktop writing workspace for novelists, storytellers, poets, and researchers. Organize scenes, characters, notes, research, goals, AI-assisted editing, Project Brain retrieval, and compile books to EPUB, HTML, Markdown, or TXT."
+    content="Razon Writer v0.4.5 AI Stabilized is a local-first Windows desktop writing workspace for novelists. Organize scenes, characters, notes, research, goals, AI reports, custom prompt recipes, Project Brain retrieval, provider profiles, and compile books to EPUB, HTML, Markdown, or TXT."
   />
   <meta
     name="keywords"
-    content="Razon Writer, writing app, novelist app, local-first writing, Windows writing app, Tauri app, EPUB export, book compiler, AI writing assistant, Project Brain, story notes, worldbuilding, character profiles"
+    content="Razon Writer, v0.4.5, AI Stabilized, writing app, novelist app, local-first writing, Windows writing app, Tauri app, EPUB export, book compiler, AI reports, Scene Health, Continuity Focus, custom prompt recipes, Project Brain, semantic retrieval, Ollama, OpenRouter, story notes, worldbuilding, character profiles"
   />
   <meta name="author" content="Razon Writer" />
   <meta name="robots" content="index, follow" />
@@ -20,7 +20,7 @@
   <meta property="og:title" content="Razon Writer — Local-first writing workspace" />
   <meta
     property="og:description"
-    content="A warm, focused Windows desktop writing app for novelists, storytellers, poets, and researchers. Write locally, organize complex stories, use optional AI tools, and compile books for export."
+    content="Razon Writer v0.4.5 AI Stabilized adds stronger AI reports, custom prompt recipes, semantic retrieval controls, safer AI action previews, provider handling, and writing workspace polish."
   />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Razon Writer" />
@@ -30,10 +30,10 @@
   <meta name="twitter:title" content="Razon Writer — Local-first writing workspace" />
   <meta
     name="twitter:description"
-    content="A local-first Windows desktop writing app for scenes, characters, notes, goals, Book Compiler, EPUB export, optional AI Workbench, and private manuscript work."
+    content="Razon Writer v0.4.5 AI Stabilized is a local-first Windows writing app with AI reports, custom recipes, Project Brain retrieval, safer review actions, and private manuscript work."
   />
 
-  <title>Razon Writer v0.3.0 — Local-first AI writing workspace for novelists</title>
+  <title>Razon Writer v0.4.5 AI Stabilized — Local-first AI writing workspace for novelists</title>
 
   <style>
     :root {
@@ -1344,6 +1344,129 @@
       line-height: 1.55;
     }
 
+
+    .release-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.66fr);
+      gap: 16px;
+      align-items: stretch;
+      margin-top: 24px;
+    }
+
+    .release-panel {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(232, 173, 93, 0.12), transparent 14rem),
+        rgba(255, 248, 235, 0.05);
+    }
+
+    .release-panel strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold-2);
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    .release-panel p,
+    .release-panel span {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .changelog-group {
+      margin-top: 18px;
+      padding: clamp(18px, 3vw, 24px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .changelog-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: var(--text);
+      font-size: clamp(20px, 2.5vw, 26px);
+    }
+
+    .changelog-group h3 span {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 13px;
+      color: #170e06;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      font-size: 15px;
+      font-weight: 950;
+      box-shadow: 0 12px 24px rgba(232, 173, 93, 0.14);
+    }
+
+    .changelog-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 22px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .changelog-columns li {
+      position: relative;
+      min-width: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .changelog-columns li::before {
+      content: "";
+      position: absolute;
+      top: 0.68em;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(232, 173, 93, 0.09);
+    }
+
+    .privacy-callout {
+      margin-top: 18px;
+      padding: 20px;
+      border: 1px solid rgba(185, 216, 137, 0.22);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(185, 216, 137, 0.13), transparent 18rem),
+        rgba(185, 216, 137, 0.045);
+      color: var(--text-soft);
+    }
+
+    .privacy-callout strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #ddf4b4;
+      line-height: 1.25;
+    }
+
+    .privacy-callout p {
+      margin-bottom: 10px;
+      color: var(--text-soft);
+    }
+
+    .privacy-callout p:last-child {
+      margin-bottom: 0;
+    }
+
+
     .cta {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -1415,7 +1538,130 @@
       .workflow-layout,
       .privacy-layout,
       .download-section,
-      .cta {
+  
+    .release-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.66fr);
+      gap: 16px;
+      align-items: stretch;
+      margin-top: 24px;
+    }
+
+    .release-panel {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(232, 173, 93, 0.12), transparent 14rem),
+        rgba(255, 248, 235, 0.05);
+    }
+
+    .release-panel strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold-2);
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    .release-panel p,
+    .release-panel span {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .changelog-group {
+      margin-top: 18px;
+      padding: clamp(18px, 3vw, 24px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .changelog-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: var(--text);
+      font-size: clamp(20px, 2.5vw, 26px);
+    }
+
+    .changelog-group h3 span {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 13px;
+      color: #170e06;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      font-size: 15px;
+      font-weight: 950;
+      box-shadow: 0 12px 24px rgba(232, 173, 93, 0.14);
+    }
+
+    .changelog-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 22px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .changelog-columns li {
+      position: relative;
+      min-width: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .changelog-columns li::before {
+      content: "";
+      position: absolute;
+      top: 0.68em;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(232, 173, 93, 0.09);
+    }
+
+    .privacy-callout {
+      margin-top: 18px;
+      padding: 20px;
+      border: 1px solid rgba(185, 216, 137, 0.22);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(185, 216, 137, 0.13), transparent 18rem),
+        rgba(185, 216, 137, 0.045);
+      color: var(--text-soft);
+    }
+
+    .privacy-callout strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #ddf4b4;
+      line-height: 1.25;
+    }
+
+    .privacy-callout p {
+      margin-bottom: 10px;
+      color: var(--text-soft);
+    }
+
+    .privacy-callout p:last-child {
+      margin-bottom: 0;
+    }
+
+
+    .cta {
         grid-template-columns: 1fr;
       }
 
@@ -1426,7 +1672,8 @@
 
       .metrics,
       .roadmap-grid,
-      .smart-grid {
+      .smart-grid,
+      .release-summary {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
@@ -1611,7 +1858,8 @@
       .feature-grid,
       .roadmap-grid,
       .smart-grid,
-      .storage-grid {
+      .storage-grid,
+      .changelog-columns {
         grid-template-columns: 1fr;
       }
 
@@ -1728,6 +1976,7 @@
         <nav class="nav-links desktop-nav" aria-label="Primary navigation">
           <a href="#features">Features</a>
           <a href="#ai-workbench">AI Workbench</a>
+          <a href="#changelog">v0.4.5</a>
           <a href="#compiler">Compiler</a>
           <a href="#privacy">Privacy</a>
           <a href="#workflow">Workflow</a>
@@ -1740,6 +1989,7 @@
           <nav class="nav-links" aria-label="Mobile navigation">
             <a href="#features">Features</a>
             <a href="#ai-workbench">AI Workbench</a>
+            <a href="#changelog">v0.4.5</a>
             <a href="#compiler">Compiler</a>
             <a href="#privacy">Privacy</a>
             <a href="#workflow">Workflow</a>
@@ -1757,7 +2007,7 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>v0.3.0 AI Workbench build • Windows • Tauri • GitHub Releases</span>
+            <span>v0.4.5 AI Stabilized • Windows • Tauri • GitHub Releases</span>
           </div>
 
           <h1 id="hero-title">
@@ -1765,13 +2015,13 @@
           </h1>
 
           <p class="subtitle">
-            Razon Writer is a local-first Windows desktop app for novelists, storytellers, poets, and researchers. Plan your world, write scenes, organize characters, use optional AI-assisted editing, track progress, and compile your book while keeping your private drafts on your own device.
+            Razon Writer is a local-first Windows desktop app for novelists, storytellers, poets, and researchers. Plan your world, write scenes, organize characters, run optional AI reports, manage custom prompt recipes, review exactly what AI will use, and compile your book while keeping private drafts on your own device.
           </p>
 
           <div class="hero-actions">
             <a
               class="button"
-              href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases/tag/v0.3.0"
+              href="https://github.com/ApheliousTheCoder/Razon-Writer-Releases/releases/tag/v0.4.5"
               aria-label="Download the latest Razon Writer Windows build from GitHub Releases"
             >
               Download latest Windows build
@@ -1787,13 +2037,13 @@
           </div>
 
           <p class="micro-note">
-            Current focus: a stable desktop writing app with a safer AI foundation. Tablet and mobile plans are still on the roadmap, but the Windows workspace remains the foundation.
+            Current focus: v0.4.5 AI Stabilized, with stronger reports, safer review actions, better provider setup, optional semantic retrieval controls, Story Grid polish, and a more consistent writing workspace.
           </p>
 
           <div class="trust-row" aria-label="Razon Writer highlights">
             <span class="trust-pill"><span>●</span> Local draft saving</span>
-            <span class="trust-pill"><span>●</span> Optional AI Workbench</span>
-            <span class="trust-pill"><span>●</span> Project Brain retrieval</span>
+            <span class="trust-pill"><span>●</span> AI Reports & recipes</span>
+            <span class="trust-pill"><span>●</span> Project Brain + semantic controls</span>
             <span class="trust-pill"><span>●</span> EPUB / HTML / MD / TXT export</span>
           </div>
         </div>
@@ -1844,7 +2094,7 @@
 
                     <div class="floating-panel">
                       <strong>AI review before apply</strong>
-                      <p>Use optional AI suggestions for selected text, inspect context first, then choose what to insert or replace.</p>
+                      <p>Run optional AI reports or selected-text recipes, inspect context first, then choose what to copy, insert, replace, or save as a draft.</p>
                     </div>
                   </div>
 
@@ -1879,8 +2129,8 @@
           <span>Projects stay on your device</span>
         </div>
         <div class="metric">
-          <strong>v0.3.0</strong>
-          <span>AI Workbench foundation</span>
+          <strong>v0.4.5</strong>
+          <span>AI Stabilized release</span>
         </div>
         <div class="metric">
           <strong>GitHub</strong>
@@ -2034,31 +2284,174 @@
 
       <section class="section" id="ai-workbench" aria-labelledby="ai-title">
         <span class="tag">AI Workbench</span>
-        <h2 id="ai-title">Optional AI tools built around writer control.</h2>
+        <h2 id="ai-title">v0.4.5 stabilizes the AI system around writer control.</h2>
         <p class="section-lede">
-          Razon Writer v0.3.0 adds the AI Workbench foundation: selected-text Ask AI, review-before-apply editing, usage guardrails, and Project Brain retrieval that helps the assistant use approved local story context without secretly sending the full project.
+          Razon Writer v0.4.5 expands the AI Workbench with stronger reports, custom prompt recipes, provider profiles, optional semantic retrieval controls, safer action previews, and clearer evidence review before anything is sent or applied.
         </p>
 
         <div class="smart-grid">
           <div class="smart-card">
-            <strong>Ask AI for selected text</strong>
-            <span>Select a passage, ask for a rewrite, expansion, grammar fix, simplification, or continuation, then review the result before applying it.</span>
+            <strong>Scene Health reports</strong>
+            <span>Review scene purpose, pacing, tension, clarity, dialogue/action balance, repetition, and continuity risks with evidence-aware report output.</span>
           </div>
 
           <div class="smart-card">
-            <strong>Project Brain retrieval</strong>
-            <span>Local memory cards help surface relevant scenes, notes, characters, plot points, summaries, and story links when deeper context is needed.</span>
+            <strong>Continuity Focus</strong>
+            <span>Check contradictions, lore consistency, timeline issues, power or ability consistency, missing context, and suggested fixes.</span>
           </div>
 
           <div class="smart-card">
-            <strong>Context evidence</strong>
-            <span>Preview what the AI will use, including selected text, direct context, Project Brain matches, token estimates, and locked versus optional context.</span>
+            <strong>Custom prompt recipes</strong>
+            <span>Create local recipes with templates, target rules, context rules, output modes, visibility settings, previews, import, export, duplication, and deletion.</span>
           </div>
 
           <div class="smart-card">
-            <strong>Budget guardrails</strong>
-            <span>Use local token estimates, usage previews, monthly warnings, and optional hard stops to keep API usage easier to understand.</span>
+            <strong>AI action previews</strong>
+            <span>Review safe previews for scene drafts, revision tasks, plot beat drafts, and note update proposals before applying anything.</span>
           </div>
+
+          <div class="smart-card">
+            <strong>What Will Be Sent</strong>
+            <span>Inspect selected text, locked targets, Project Brain evidence, semantic matches, token estimates, and context mode before sending requests.</span>
+          </div>
+
+          <div class="smart-card">
+            <strong>Provider profiles</strong>
+            <span>Use improved OpenRouter, OpenAI, xAI, Custom, and Ollama setup with presets, visibility controls, validation, and clearer capability messages.</span>
+          </div>
+
+          <div class="smart-card">
+            <strong>Optional semantic retrieval</strong>
+            <span>Build, clear, and review semantic index state with consent handling, stale-state warnings, and semantic matches as optional deeper evidence.</span>
+          </div>
+
+          <div class="smart-card">
+            <strong>Writing preferences</strong>
+            <span>Use mature fiction mode, clean prose output, avoid-em-dashes preference, budget guardrails, local usage tracking, and safer output cleanup.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="changelog" aria-labelledby="changelog-title">
+        <span class="tag">Release notes</span>
+        <h2 id="changelog-title">Razon Writer v0.4.5 AI Stabilized.</h2>
+        <p class="section-lede">
+          This update stabilizes and expands the AI Workbench system introduced in v0.3.0. It adds stronger AI reports, custom prompt recipes, better provider handling, optional semantic retrieval controls, safer review actions, and more polish across the writing workspace.
+        </p>
+
+        <div class="release-summary">
+          <div class="release-panel">
+            <strong>Main focus</strong>
+            <p>Make AI assistance more useful, reviewable, and safer for long-form fiction workflows while keeping Razon Writer local-first.</p>
+          </div>
+          <div class="release-panel">
+            <strong>Best for</strong>
+            <p>Writers who want reports, selected-text AI, custom recipes, Project Brain evidence, provider control, and safer review-before-apply actions.</p>
+          </div>
+        </div>
+
+        <div class="changelog-group">
+          <h3><span>+</span> What’s new</h3>
+          <ul class="changelog-columns">
+            <li>Added AI Reports workspace.</li>
+            <li>Added Scene Health report for scene purpose, pacing, tension, clarity, dialogue/action balance, repetition, and continuity risks.</li>
+            <li>Added Continuity Focus report for contradictions, lore consistency, timeline issues, power/ability consistency, missing context, and suggested fixes.</li>
+            <li>Added report evidence viewer so writers can inspect what context was used.</li>
+            <li>Added “What Will Be Sent” style review flow for AI reports.</li>
+            <li>Added report action items with copy and follow-up options.</li>
+            <li>Added Create Fix Prompt from report sections and action items.</li>
+            <li>Added AI tool action preview system.</li>
+            <li>Added safe AI action previews for creating scene drafts, revision tasks, plot beat drafts, and note update proposals.</li>
+            <li>Added Project Brain source opening from report evidence when available.</li>
+            <li>Added custom prompt recipe manager.</li>
+            <li>Added local custom AI recipes with name, category, description, prompt template, output mode, target rules, and context rules.</li>
+            <li>Added custom recipe support for selected text, current scene/note/profile, chat-only prompts, and analysis-style prompts.</li>
+            <li>Added custom recipe visibility controls for Ask AI and AI Workbench.</li>
+            <li>Added custom recipe import and export.</li>
+            <li>Added custom recipe duplication and deletion.</li>
+            <li>Added custom recipe preview/rendering before use.</li>
+            <li>Added optional hosted semantic retrieval controls for Project Brain.</li>
+            <li>Added semantic index build, clear, stale-state, and consent handling.</li>
+            <li>Added semantic matches as optional evidence for deeper AI context.</li>
+            <li>Added semantic retrieval status messages and warnings.</li>
+            <li>Added OpenRouter, OpenAI, xAI, Custom, and Ollama provider handling improvements.</li>
+            <li>Added local Ollama provider support with no API key required.</li>
+            <li>Added provider/model presets for faster setup.</li>
+            <li>Added clearer provider profile management.</li>
+            <li>Added provider visibility controls for the assistant.</li>
+            <li>Added better provider validation for wrong base URLs, wrong model IDs, missing keys, and local Ollama setup.</li>
+            <li>Added cleaner model recommendation and capability messaging.</li>
+            <li>Added mature fiction mode setting for adult-fiction writing workflows.</li>
+            <li>Added clean prose output option.</li>
+            <li>Added avoid-em-dashes writing preference.</li>
+            <li>Added advanced Story Grid filters.</li>
+            <li>Added filters for scenes with summaries, missing summaries, plot beats, no plot beats, written scenes, empty scenes, linked characters, and missing linked characters.</li>
+            <li>Added clearer active filter labels and reset behavior.</li>
+            <li>Added simplified Story Grid scene action menu.</li>
+            <li>Added cleaner Plot Beats panel with a simple explanation.</li>
+            <li>Added custom editor surround/background color option.</li>
+            <li>Added better Focus Mode theme blending.</li>
+            <li>Added improved writing theme consistency across Scene Editor, Story Notes, and Character Profile writing areas.</li>
+            <li>Added safer default scene auto-numbering using chapter-level next scene numbers.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-group">
+          <h3><span>↗</span> Improvements</h3>
+          <ul class="changelog-columns">
+            <li>Improved AI Workbench stability and layout.</li>
+            <li>Improved Ask AI behavior for selected text and locked targets.</li>
+            <li>Improved AI context controls with clearer context groups.</li>
+            <li>Improved Project Brain context labels and evidence display.</li>
+            <li>Improved long selected-text handling with better output budget warnings.</li>
+            <li>Improved AI usage estimates and budget guardrail messaging.</li>
+            <li>Improved local AI usage ledger tracking.</li>
+            <li>Improved provider error messages so setup problems are easier to understand.</li>
+            <li>Improved semantic retrieval warnings when cheap mode, stale index, missing consent, or unavailable embeddings prevent semantic matches.</li>
+            <li>Improved report parsing with safe fallback display if the model returns an incomplete report format.</li>
+            <li>Improved AI output cleanup for prose tasks.</li>
+            <li>Improved AI apply actions with copy, replace selection, insert, append, apply summary, and create draft scene options.</li>
+            <li>Improved toast feedback for AI actions.</li>
+            <li>Improved Focus Mode visuals so the outer shell, writing canvas, and toolbar feel more connected.</li>
+            <li>Improved dashboard/workspace theme polish.</li>
+            <li>Improved Story Grid filter clarity.</li>
+            <li>Improved Plot Beats panel placement, spacing, and explanation.</li>
+            <li>Improved scene action menu positioning so it does not awkwardly break the layout.</li>
+            <li>Improved scene numbering so deleted or renamed scenes do not confuse future default scene names.</li>
+            <li>Improved smoke tests for AI routing, reports, custom recipes, semantic retrieval, provider validation, privacy, and safety behavior.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-group">
+          <h3><span>✓</span> Bug fixes</h3>
+          <ul class="changelog-columns">
+            <li>Fixed unclear AI provider setup states.</li>
+            <li>Fixed confusing provider/model mismatch messages.</li>
+            <li>Fixed local Ollama setup requiring API-key-like behavior.</li>
+            <li>Fixed several AI context-selection edge cases.</li>
+            <li>Fixed semantic retrieval being used in the wrong context mode.</li>
+            <li>Fixed report evidence handling for Project Brain and semantic matches.</li>
+            <li>Fixed AI report fallback display when model output is incomplete.</li>
+            <li>Fixed custom recipe normalization edge cases.</li>
+            <li>Fixed custom recipe import/export validation issues.</li>
+            <li>Fixed AI action queue safety checks.</li>
+            <li>Fixed possible unsafe AI action previews by making AI actions review-only and session-only.</li>
+            <li>Fixed Story Grid Filter button being unclear.</li>
+            <li>Fixed Story Grid 3-dot scene menu feeling too large and confusing.</li>
+            <li>Fixed Plot Beats explanation being unclear.</li>
+            <li>Fixed Focus Mode theme mismatch with the writing canvas.</li>
+            <li>Fixed editor surround/background mismatch in dark writing themes.</li>
+            <li>Fixed automatic scene numbering reusing confusing numbers after rename/delete cases.</li>
+            <li>Fixed several layout and spacing issues in AI panels and workspace surfaces.</li>
+          </ul>
+        </div>
+
+        <div class="privacy-callout">
+          <strong>Privacy and local-first note</strong>
+          <p>Razon Writer remains local-first. Your projects, books, chapters, scenes, notes, characters, manuscripts, images, profile data, and story data stay on your device.</p>
+          <p>AI features only send the specific prompt and approved context shown in the AI preview. Custom recipes are stored locally. AI tool actions are review-before-apply and do not silently modify manuscripts.</p>
+          <p>Hosted semantic retrieval is optional and requires user-controlled setup/consent. Local Ollama support can be used for local AI workflows. API keys remain session-only by default. Prompts, outputs, selected text, manuscript text, chat transcripts, semantic vectors, and pending AI action queues are not saved into local storage.</p>
+          <p><strong>Important:</strong> This is still an early AI system. Please report bugs, strange AI behavior, provider setup issues, confusing report results, UI problems, or suggestions for future AI tools.</p>
         </div>
       </section>
 
@@ -2080,6 +2473,9 @@
               <li>Your manuscripts, notes, images, and backups remain on your device.</li>
               <li>Patreon/supporter login is optional and only for supporter/account status.</li>
               <li>AI features only send the prompt and approved context shown in the preview.</li>
+              <li>Custom recipes are stored locally and AI tool actions are review-before-apply.</li>
+              <li>Hosted semantic retrieval is optional and requires user-controlled setup and consent.</li>
+              <li>Local Ollama support can be used for local AI workflows without an API key.</li>
               <li>API keys remain session-only by default, and AI prompts/outputs are not saved into local storage.</li>
               <li>Storage health tools help you review large local project data.</li>
             </ul>
@@ -2167,7 +2563,7 @@
             <span class="tag">Official download</span>
             <h2 id="download-title">Download from GitHub Releases.</h2>
             <p>
-              The current v0.3.0 build is distributed as a Windows desktop app through the official Razon Writer GitHub Releases page. For safety, use only the official release links below.
+              The current v0.4.5 AI Stabilized build is distributed as a Windows desktop app through the official Razon Writer GitHub Releases page. For safety, use only the official release links below.
             </p>
 
             <div class="actions">
@@ -2217,25 +2613,25 @@
 
       <section class="section" id="roadmap" aria-labelledby="roadmap-title">
         <span class="tag">Future roadmap</span>
-        <h2 id="roadmap-title">AI polish first, then deeper story intelligence.</h2>
+        <h2 id="roadmap-title">Stabilize intelligence, then expand carefully.</h2>
         <p class="section-lede">
-          Razon Writer’s Windows desktop workspace remains the foundation. Next updates should polish the AI Workbench, improve retrieval, and carefully expand tablet/mobile planning without breaking the stable desktop flow.
+          Razon Writer’s Windows desktop workspace remains the foundation. After v0.4.5, the next updates should focus on smarter context selection, better AI evaluation, safer model routing, optional local/semantic retrieval improvements, and careful tablet/mobile planning.
         </p>
 
         <div class="roadmap-grid">
           <article class="roadmap-card">
-            <strong>AI evidence polish</strong>
-            <span>Keep improving context previews, task routing, Project Brain labels, and model recommendations.</span>
+            <strong>AI intelligence audit</strong>
+            <span>Improve context rules, Project Brain ranking, report grounding, model routing, and evaluation tests before adding big new systems.</span>
           </article>
 
           <article class="roadmap-card">
-            <strong>Optional semantic retrieval</strong>
-            <span>Explore hosted or local embeddings later, only as an optional mode after lexical Project Brain is stable.</span>
+            <strong>Cost and routing polish</strong>
+            <span>Make cheap, balanced, and strong AI modes easier to understand while improving prompt caching and budget guardrails.</span>
           </article>
 
           <article class="roadmap-card">
-            <strong>Scene reports</strong>
-            <span>Add scene-first health and continuity reports after retrieval is strong enough to ground them.</span>
+            <strong>Semantic retrieval options</strong>
+            <span>Continue improving optional hosted semantic retrieval and explore local-first retrieval paths without weakening privacy.</span>
           </article>
 
           <article class="roadmap-card">
