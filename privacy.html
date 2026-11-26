@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#120d08" />
+  <meta name="description" content="Privacy Policy for Razon Writer v0.6.5 — local-first novel writing studio operated by ApheliousTheCoder, operating as Razon Writer." />
+  <title>Privacy Policy — Razon Writer v0.6.5</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e0a07;
+      --surface: rgba(255, 248, 235, 0.045);
+      --text: #fff8ec;
+      --text-soft: #ead9c2;
+      --muted: #c7ad90;
+      --gold: #e8ad5d;
+      --gold-2: #ffd68f;
+      --line: rgba(255, 236, 203, 0.14);
+      --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      background: linear-gradient(180deg, #0d0906 0%, #15100b 50%, #090807 100%);
+    }
+    a { color: var(--gold-2); }
+    .wrap {
+      width: min(860px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .navlinks {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .navlinks a { text-decoration: none; color: var(--muted); }
+    .navlinks a:hover { color: var(--text); }
+    .meta {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      margin-bottom: 28px;
+      color: var(--text-soft);
+      font-size: 14.5px;
+    }
+    h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 14px; }
+    h2 { font-size: 20px; margin: 30px 0 10px; color: var(--gold-2); }
+    p, li { color: var(--text-soft); }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 248, 235, 0.08);
+      font-size: 0.9em;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <strong>Razon Writer</strong>
+      <nav class="navlinks" aria-label="Legal navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; EULA</a>
+      </nav>
+    </div>
+
+    <h1>Privacy Policy</h1>
+    <div class="meta">
+      <strong>Application:</strong> Razon Writer v0.6.5<br />
+      <strong>Operator:</strong> ApheliousTheCoder, operating as Razon Writer<br />
+      <strong>Effective &amp; Last Updated:</strong> November 25, 2026<br />
+      <strong>Privacy &amp; Security Contact:</strong> <a href="mailto:markbayonon19@gmail.com">markbayonon19@gmail.com</a><br />
+      <strong>Official Website:</strong> <a href="https://apheliousthecoder.github.io/razon-writer-site/">https://apheliousthecoder.github.io/razon-writer-site/</a>
+    </div>
+
+    <h2>1. Overview &amp; Scope</h2>
+    <p>This Privacy Policy describes the Razon Writer v0.6.5 Windows desktop application architecture, local-first storage, optional AI integrations, official website, and (on distribution channels where enabled) optional supporter/cloud connections.</p>
+    <p>In the <strong>Microsoft Store edition</strong>, optional Patreon, Ko-fi, and supporter cloud-sync integrations are disabled and not active.</p>
+
+    <h2>2. Local-First Writing Information</h2>
+    <p>Razon Writer is local-first. Writing information—including projects, books, chapters, scenes, characters, notes, relationships, plot points, references, links, collections, writing statistics, goals, images, Trash records, recovery snapshots, and locally exported backups—remains in local application storage and is not uploaded to the Razon Writer backend.</p>
+    <p>Canonical project and manuscript state is stored locally in the Native Storage V2 SQLite database (<code>razon-writer.db</code>) with serialized Rust-side transactions. Images may be stored as data URLs within SQLite payloads or in local IndexedDB (<code>razon-writer-local-image-assets</code>). Note that the local SQLite database is not encrypted by Razon Writer; device and disk encryption remain the user’s responsibility.</p>
+
+    <h2>3. Optional AI Providers &amp; Hosted Semantic Retrieval</h2>
+    <p>AI features are optional and user-configured (OpenAI, xAI, OpenRouter, Ollama, and custom OpenAI-compatible endpoints). Only selected prompts and approved context leave the device when invoked, and Razon Writer shows a <strong>What Will Be Sent</strong> preview beforehand. API keys remain session-only and are not persisted in ordinary app state.</p>
+    <p>Hosted semantic retrieval is optional, defaults off, and requires explicit user consent. Resulting vectors remain stored locally.</p>
+
+    <h2>4. Optional Patreon / Cloud Connections (GitHub Edition Only)</h2>
+    <p>On builds where enabled, optional Patreon OAuth requests <code>identity</code>, <code>identity[email]</code>, and <code>identity.memberships</code> through the backend (<code>razon-backend.vercel.app</code>) using HTTP-only cookies and a short-lived signed handoff for desktop status checks. Unlinking Patreon clears backend cookies and local app account state. Razon Writer does not handle payment-card details.</p>
+
+    <h2>5. Website, Cookies &amp; Analytics</h2>
+    <p>The desktop application bundles no analytics, advertising, or third-party tracking SDKs and displays no cookie banner. This website is hosted on GitHub Pages, whose hosting logs and browser storage are governed by GitHub.</p>
+
+    <h2>6. Retention &amp; Deletion</h2>
+    <p>Local SQLite data remains on your device until deleted through in-app Trash/cleanup tools or by removing local app-data folders after uninstalling (uninstalling does not automatically delete local manuscript folders so work is not silently lost).</p>
+
+    <h2>7. Contact &amp; Rights Requests</h2>
+    <p>To request access, correction, or deletion of Razon Writer-controlled records—or to report a security vulnerability privately—email <a href="mailto:markbayonon19@gmail.com">markbayonon19@gmail.com</a>. Do not email manuscripts, passwords, API keys, or tokens.</p>
+
+    <footer>
+      ApheliousTheCoder, operating as Razon Writer • <a href="index.html">Back to Razon Writer</a>
+    </footer>
+  </main>
+</body>
+</html>
